@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SOYL — School of Your Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface2: #F5F4F0;
+  --surface3: #EDECE8;
+  --border: #E5E3DD;
+  --border2: #D5D3CD;
+  --text: #1A1A2E;
+  --text2: #2D2D44;
+  --text-dim: #6B6B80;
+  --text-muted: #9C9CAA;
+  --accent: #FF6600;
+  --accent-hover: #E85D00;
+  --accent-dim: rgba(255,102,0,0.08);
+  --accent-dim2: rgba(255,102,0,0.15);
+  --navy: #1A1A2E;
+  --navy2: #16213E;
+  --gold: #C4A265;
+  --gold-dim: rgba(196,162,101,0.1);
+  --cream: #FAF8F5;
+  --green: #2D8A56;
+  --blue: #3366CC;
+  --purple: #6B4C9A;
+  --red: #C0392B;
+  --teal: #1A8A7A;
+  --rose: #9B3A5A;
+  --bronze: #8B6914;
+  --slate: #4A5568;
+  --shadow-sm: 0 1px 3px rgba(26,26,46,0.04);
+  --shadow-md: 0 4px 16px rgba(26,26,46,0.06);
+  --shadow-lg: 0 8px 40px rgba(26,26,46,0.08);
+  --radius: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::selection{background:var(--accent);color:#fff;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input{font-family:inherit;}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+.animate-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s cubic-bezier(0.22,1,0.36,1),transform 0.6s cubic-bezier(0.22,1,0.36,1);}
+.animate-in.visible{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem 1.5rem;position:relative;overflow:hidden;
+  background:var(--navy);color:#fff;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(255,102,0,0.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 80%,rgba(196,162,101,0.08) 0%,transparent 50%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,162,101,0.3),transparent);
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:0.03;
+  background-image:linear-gradient(rgba(255,255,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.5) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.45rem 1.1rem;border:1px solid rgba(196,162,101,0.25);border-radius:100px;
+  font-size:0.72rem;color:rgba(255,255,255,0.6);letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:2.5rem;position:relative;z-index:1;
+  animation:slideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+  backdrop-filter:blur(10px);background:rgba(255,255,255,0.03);
+}
+.hero-badge .yc{background:var(--accent);color:#fff;padding:0.15rem 0.45rem;border-radius:3px;font-weight:700;font-size:0.65rem;letter-spacing:0.02em;}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:clamp(3.5rem,11vw,8rem);
+  font-weight:700;letter-spacing:-0.03em;line-height:0.85;
+  position:relative;z-index:1;animation:slideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+}
+.hero h1 .dot{color:var(--accent);}
+.hero-sub{
+  font-size:clamp(0.95rem,2.2vw,1.2rem);color:rgba(255,255,255,0.5);
+  margin-top:1.5rem;font-weight:300;max-width:520px;line-height:1.7;
+  position:relative;z-index:1;letter-spacing:0.01em;
+  animation:slideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3rem;position:relative;z-index:1;
+  animation:slideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.65s both;
+}
+.hero-stat{text-align:center;}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:600;}
+.hero-stat .label{font-size:0.65rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.14em;margin-top:0.2rem;}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;z-index:1;
+  animation:slideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.8s both;
+}
+.hero-scroll span{font-size:0.6rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.2em;}
+.hero-scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2.5s ease-in-out infinite;}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,250,247,0.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);transition:box-shadow 0.3s;
+}
+.nav.scrolled{box-shadow:var(--shadow-md);}
+.nav-inner{
+  max-width:1300px;margin:0 auto;padding:0 1.5rem;
+  display:flex;align-items:center;height:54px;gap:1rem;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;
+  color:var(--navy);cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:0.1rem;
+}
+.nav-logo .dot{color:var(--accent);font-size:1.5rem;line-height:1;}
+.nav-search{flex:1;max-width:320px;margin-left:auto;position:relative;}
+.nav-search input{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:0.5rem 0.75rem 0.5rem 2.2rem;
+  color:var(--text);font-size:0.82rem;outline:none;transition:all 0.25s;
+}
+.nav-search input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px var(--accent-dim);}
+.nav-search input::placeholder{color:var(--text-muted);}
+.nav-search svg{position:absolute;left:0.7rem;top:50%;transform:translateY(-50%);color:var(--text-muted);width:14px;height:14px;}
+.nav-count{font-size:0.7rem;color:var(--text-muted);white-space:nowrap;flex-shrink:0;}
+
+/* FILTER */
+.filter-bar{
+  position:sticky;top:54px;z-index:90;
+  background:rgba(250,250,247,0.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-inner{
+  max-width:1300px;margin:0 auto;padding:0.6rem 1.5rem;
+  display:flex;gap:0.35rem;min-width:max-content;
+}
+.filter-btn{
+  padding:0.38rem 0.85rem;border-radius:6px;font-size:0.72rem;font-weight:500;
+  color:var(--text-dim);transition:all 0.2s;white-space:nowrap;
+  border:1px solid transparent;letter-spacing:0.02em;
+}
+.filter-btn:hover{color:var(--text);background:var(--surface3);}
+.filter-btn.active{color:var(--accent);background:var(--accent-dim);border-color:rgba(255,102,0,0.15);font-weight:600;}
+
+/* MAIN */
+.main{max-width:1300px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+
+/* CATEGORY */
+.cat-section{margin-bottom:3.5rem;}
+.cat-head{
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:0.4rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border);
+}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.cat-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--text);}
+.cat-count{margin-left:auto;font-size:0.65rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;}
+.cat-desc{font-size:0.82rem;color:var(--text-dim);margin-bottom:1.25rem;font-weight:300;}
+
+/* CARDS */
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0.75rem;}
+.term-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1rem 1.15rem;cursor:pointer;transition:all 0.3s cubic-bezier(0.22,1,0.36,1);position:relative;
+}
+.term-card:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.term-card.expanded{background:var(--cream);border-color:var(--border2);box-shadow:var(--shadow-md);}
+.term-head{display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;}
+.term-name{font-weight:600;font-size:0.88rem;color:var(--text);line-height:1.4;}
+.term-arrow{
+  width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-size:0.55rem;color:var(--text-muted);flex-shrink:0;margin-top:2px;
+  transition:all 0.3s;background:var(--surface2);
+}
+.term-card.expanded .term-arrow{transform:rotate(180deg);background:var(--accent-dim);color:var(--accent);}
+.term-short{color:var(--text-dim);font-size:0.78rem;margin-top:0.35rem;font-weight:300;line-height:1.6;}
+.term-detail{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.3s,margin 0.3s;opacity:0;margin-top:0;}
+.term-card.expanded .term-detail{max-height:500px;opacity:1;margin-top:0.85rem;}
+.term-detail-inner{padding-top:0.85rem;border-top:1px solid var(--border);}
+.term-formula-box{background:var(--navy);border-radius:8px;padding:0.75rem 0.9rem;margin-bottom:0.65rem;}
+.term-formula-label{font-size:0.6rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.35rem;}
+.term-formula-code{font-family:'IBM Plex Mono',monospace;font-size:0.73rem;color:var(--gold);line-height:1.9;}
+.term-example{font-size:0.78rem;color:var(--text-dim);font-weight:300;line-height:1.7;}
+.term-example b{color:var(--text2);font-weight:500;}
+
+/* FOOTER */
+.footer{text-align:center;padding:3rem 1.5rem;border-top:1px solid var(--border);background:var(--surface2);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);font-weight:600;}
+.footer-logo .dot{color:var(--accent);}
+.footer p{font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero{min-height:90vh;min-height:90svh;padding:2rem 1.25rem;}
+  .hero h1{font-size:clamp(3rem,15vw,5rem);}
+  .hero-stats{gap:1.8rem;}
+  .hero-stat .num{font-size:1.6rem;}
+  .nav-inner{padding:0 1rem;height:48px;}
+  .nav-search{max-width:180px;}
+  .nav-count{display:none;}
+  .filter-inner{padding:0.5rem 1rem;}
+  .main{padding:1.5rem 1rem 4rem;}
+  .terms-grid{grid-template-columns:1fr;gap:0.6rem;}
+  .cat-section{margin-bottom:2.5rem;}
+  .cat-title{font-size:1.15rem;}
+  .term-card{padding:0.85rem 1rem;}
+}
+@media(max-width:380px){
+  .hero-stats{gap:1.2rem;flex-wrap:wrap;justify-content:center;}
+  .hero-badge{font-size:0.65rem;padding:0.35rem 0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-badge"><span class="yc">YC</span> Backed Knowledge — Business Edition</div>
+  <h1>SOYL<span class="dot">.</span></h1>
+  <p class="hero-sub">Every term an MBA or top consultant knows — explained simply, with formulas you can use today.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="hTerms">0</div><div class="label">Terms</div></div>
+    <div class="hero-stat"><div class="num" id="hCats">0</div><div class="label">Categories</div></div>
+    <div class="hero-stat"><div class="num" id="hFormulas">0</div><div class="label">Formulas</div></div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Explore</span></div>
+</section>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">SOYL<span class="dot">.</span></div>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search 200+ terms..." />
+    </div>
+    <div class="nav-count" id="navCount"></div>
+  </div>
+</nav>
+
+<div class="filter-bar">
+  <div class="filter-inner" id="filters"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="footer">
+  <div class="footer-logo">SOYL<span class="dot">.</span></div>
+  <p>School of Your Life — The Founder's Business Reference</p>
+</div>
+
+<script>
+const DATA=[
+{id:"finance",name:"Finance & Financial Analysis",dot:"#FF6600",
+desc:"How money flows through a business — profitability, liquidity, leverage, and returns.",
+terms:[
+{n:"Revenue (Top Line)",s:"Total income from selling goods or services before any costs.",f:"Revenue = Price × Units Sold",e:"1,000 units at $50 = $50,000 revenue."},
+{n:"Gross Profit",s:"Revenue minus the direct cost of making your product.",f:"Gross Profit = Revenue − COGS",e:"Revenue $100K, COGS $40K → Gross Profit = $60K."},
+{n:"EBITDA",s:"Earnings before interest, taxes, depreciation & amortization. Shows operating cash profitability.",f:"EBITDA = Net Income + Interest + Taxes + D&A",e:"Investors use this to compare companies regardless of capital structure."},
+{n:"Net Profit (Bottom Line)",s:"The actual profit after every single expense is deducted.",f:"Net Profit = Revenue − All Expenses",e:"Revenue $100K, total costs $82K → Net Profit = $18K."},
+{n:"Gross Margin",s:"% of revenue left after direct costs — measures production efficiency.",f:"Gross Margin = (Gross Profit ÷ Revenue) × 100",e:"SaaS companies often have 70-85% gross margins."},
+{n:"Net Margin",s:"% of revenue that becomes actual profit — the ultimate profitability metric.",f:"Net Margin = (Net Profit ÷ Revenue) × 100",e:"Net Profit $18K on $100K revenue → 18% net margin."},
+{n:"Operating Margin",s:"Profit from core operations as a % of revenue, excluding interest and taxes.",f:"Operating Margin = (Operating Income ÷ Revenue) × 100",e:"Higher operating margin = more efficient core business."},
+{n:"Cash Flow",s:"Actual cash moving in and out — different from profit because of timing differences.",f:"Cash Flow = Cash Inflows − Cash Outflows",e:"You can be profitable on paper but cash-poor if customers pay late."},
+{n:"Free Cash Flow (FCF)",s:"Cash left after maintaining or expanding the asset base — truly 'free' money.",f:"FCF = Operating Cash Flow − Capital Expenditures",e:"Operating CF $500K, CapEx $200K → FCF = $300K."},
+{n:"Working Capital",s:"Short-term financial health — can you pay bills due within a year?",f:"Working Capital = Current Assets − Current Liabilities",e:"Negative working capital can signal trouble — or efficient operations (like Amazon)."},
+{n:"Burn Rate",s:"How fast a startup spends cash monthly — critical for survival planning.",f:"Burn Rate = (Starting Cash − Ending Cash) ÷ Months",e:"$500K to $300K in 5 months → $40K/month burn rate."},
+{n:"Runway",s:"Months you can survive at current burn before running out of cash.",f:"Runway = Cash in Bank ÷ Monthly Burn Rate",e:"$300K cash, $40K burn → 7.5 months runway. Start raising at 6 months."},
+{n:"Debt-to-Equity Ratio",s:"How much debt vs owner's money funds the business — measures leverage.",f:"D/E = Total Debt ÷ Total Equity",e:"D/E of 0.5 means $0.50 of debt for every $1 of equity."},
+{n:"Current Ratio",s:"Can you pay short-term debts? Above 1 means yes.",f:"Current Ratio = Current Assets ÷ Current Liabilities",e:"Ratio of 2.0 means you have $2 for every $1 owed short-term."},
+{n:"Quick Ratio (Acid Test)",s:"Stricter liquidity test — excludes inventory which may not sell quickly.",f:"Quick Ratio = (Current Assets − Inventory) ÷ Current Liabilities",e:"Better than current ratio for businesses with slow-moving inventory."},
+{n:"Return on Equity (ROE)",s:"How efficiently shareholders' money generates profit.",f:"ROE = (Net Income ÷ Shareholders' Equity) × 100",e:"Net Income $30K, Equity $150K → ROE = 20%."},
+{n:"Return on Assets (ROA)",s:"How efficiently all assets generate profit.",f:"ROA = (Net Income ÷ Total Assets) × 100",e:"Measures management's effectiveness at using company resources."},
+{n:"Return on Investment (ROI)",s:"What you gained vs what you spent — the simplest return metric.",f:"ROI = ((Gain − Cost) ÷ Cost) × 100",e:"Invested $10K, got back $15K → ROI = 50%."},
+{n:"WACC",s:"Weighted average cost of capital — minimum return needed to create value.",f:"WACC = (E/V × Re) + (D/V × Rd × (1−T))\nE=equity, D=debt, V=E+D",e:"If WACC is 12%, any project returning <12% destroys value."},
+{n:"Leverage",s:"Using borrowed money to amplify returns — magnifies both gains and losses.",f:"Financial Leverage = Total Assets ÷ Total Equity",e:"Assets $500K, Equity $200K → 2.5× leverage."},
+{n:"Interest Coverage Ratio",s:"Can you pay interest on your debt? Higher is safer.",f:"Interest Coverage = EBIT ÷ Interest Expense",e:"Ratio below 1.5 is dangerous — you're struggling to service debt."},
+{n:"Contribution Margin",s:"Revenue minus variable costs — what each sale contributes to fixed costs and profit.",f:"Contribution Margin = Revenue − Variable Costs\nCM Ratio = CM ÷ Revenue",e:"$100 product, $35 variable cost → $65 contribution margin (65%)."},
+{n:"Break-Even Point",s:"Sales volume where total revenue equals total costs — zero profit, zero loss.",f:"Break-Even Units = Fixed Costs ÷ CM per Unit\nBreak-Even Revenue = Fixed Costs ÷ CM Ratio",e:"$100K fixed costs, $50 CM per unit → need 2,000 units to break even."},
+{n:"DuPont Analysis",s:"Decomposes ROE into three drivers: profitability, efficiency, and leverage.",f:"ROE = Net Margin × Asset Turnover × Equity Multiplier",e:"Helps pinpoint whether ROE comes from margins, sales efficiency, or debt."},
+]},
+{id:"accounting",name:"Accounting & Statements",dot:"#8B6914",
+desc:"The language of business — how transactions are recorded, reported, and analyzed.",
+terms:[
+{n:"Balance Sheet",s:"Snapshot of what the company owns, owes, and the owner's stake at a point in time.",f:"Assets = Liabilities + Shareholders' Equity",e:"Always balances. Assets $100K, liabilities $40K → equity must be $60K."},
+{n:"Income Statement (P&L)",s:"Revenue, costs, and profit over a period. Did you make or lose money?",f:"Revenue − COGS = Gross Profit\n− OpEx = Operating Income\n− Interest − Taxes = Net Income",e:"Read top-to-bottom: starts with sales, ends with net profit."},
+{n:"Cash Flow Statement",s:"Tracks actual cash movement in three buckets: operating, investing, financing.",f:"Net Cash = Operating CF + Investing CF + Financing CF",e:"A profitable company can have negative cash flow if customers haven't paid."},
+{n:"COGS (Cost of Goods Sold)",s:"Direct costs to produce what you sell — raw materials, labor, manufacturing.",f:"COGS = Beginning Inventory + Purchases − Ending Inventory",e:"Excludes rent and admin — only direct production costs count."},
+{n:"Depreciation",s:"Spreading a physical asset's cost over its useful life — a non-cash expense.",f:"Straight-Line = (Cost − Salvage Value) ÷ Useful Life",e:"$100K machine, $10K salvage, 9yr life → $10K depreciation/year."},
+{n:"Amortization",s:"Same as depreciation but for intangible assets like patents and software.",f:"Amortization = Cost of Intangible ÷ Useful Life",e:"$50K patent over 10 years → $5K amortization/year."},
+{n:"Accounts Receivable (AR)",s:"Money customers owe you — delivered but not yet paid.",e:"High AR = lots of credit sales. Watch DSO (Days Sales Outstanding)."},
+{n:"Accounts Payable (AP)",s:"Money you owe suppliers — received goods but haven't paid yet.",e:"Extending AP improves your cash position but can strain relationships."},
+{n:"Accrual Accounting",s:"Record revenue when earned and expenses when incurred, not when cash moves.",e:"Deliver in March, customer pays May — revenue recorded in March."},
+{n:"Goodwill",s:"Premium paid above fair value in an acquisition — represents brand, reputation, relationships.",f:"Goodwill = Purchase Price − Fair Market Value of Net Assets",e:"Acquired for $1M, net assets worth $700K → Goodwill = $300K."},
+{n:"CapEx (Capital Expenditure)",s:"Money spent on long-term assets — equipment, buildings, technology.",e:"Unlike OpEx, CapEx isn't fully expensed immediately — it's depreciated over time."},
+{n:"OpEx (Operating Expenditure)",s:"Day-to-day running costs — rent, salaries, utilities, marketing.",e:"Unlike CapEx, OpEx hits your P&L immediately."},
+{n:"Revenue Recognition",s:"Rules for when revenue can be officially recorded — you must have earned it.",e:"SaaS: recognize monthly as service is delivered, not all upfront when contract signed."},
+{n:"Deferred Revenue",s:"Cash received for services not yet delivered — it's a liability until earned.",e:"Annual subscription paid upfront: $12K cash received, $1K recognized per month."},
+{n:"Days Sales Outstanding (DSO)",s:"Average days to collect payment after a sale. Lower is better.",f:"DSO = (Accounts Receivable ÷ Revenue) × Days in Period",e:"DSO of 45 means you wait 45 days on average to get paid."},
+{n:"Days Payable Outstanding (DPO)",s:"Average days you take to pay suppliers. Higher preserves your cash.",f:"DPO = (Accounts Payable ÷ COGS) × Days in Period",e:"DPO of 60 means you're keeping cash 60 days before paying bills."},
+{n:"GAAP vs IFRS",s:"Two global accounting standards. GAAP (US-focused), IFRS (international).",e:"Key differences in revenue recognition, inventory, leases, and R&D treatment."},
+{n:"Audit",s:"Independent examination of financial statements for accuracy and compliance.",e:"External audits required for public companies. Internal audits catch issues early."},
+]},
+{id:"valuation",name:"Valuation & Investment",dot:"#C0392B",
+desc:"How much is a company worth? The metrics investors and founders care about most.",
+terms:[
+{n:"DCF (Discounted Cash Flow)",s:"Values a company based on present value of all future cash flows.",f:"DCF = Σ [FCFₜ ÷ (1 + r)ᵗ] for t = 1 to n\nr = discount rate (usually WACC)",e:"$100K cash flow next year at 10% discount → PV = $90,909."},
+{n:"P/E Ratio",s:"Stock price divided by earnings per share — price per dollar of profit.",f:"P/E = Market Price per Share ÷ Earnings per Share",e:"Share at $50, EPS $2.50 → P/E = 20× (paying $20 for $1 of earnings)."},
+{n:"EV/EBITDA",s:"Enterprise value vs operating profits — compares companies across capital structures.",f:"EV/EBITDA = Enterprise Value ÷ EBITDA\nEV = Market Cap + Debt − Cash",e:"Industry average typically 8-12×. Lower = potentially cheaper."},
+{n:"Enterprise Value (EV)",s:"Total takeover price — what you'd pay to buy the entire business.",f:"EV = Market Cap + Total Debt − Cash",e:"Market Cap $10M, Debt $2M, Cash $500K → EV = $11.5M."},
+{n:"Market Capitalization",s:"Total market value of all outstanding shares.",f:"Market Cap = Share Price × Shares Outstanding",e:"$50/share × 1M shares = $50M market cap."},
+{n:"Book Value",s:"What shareholders get if company liquidated all assets and paid all debts.",f:"Book Value = Total Assets − Total Liabilities",e:"Assets $5M, Liabilities $3M → Book Value = $2M."},
+{n:"Price-to-Book (P/B)",s:"Market price vs book value — over or under-valuing the assets?",f:"P/B = Market Price per Share ÷ Book Value per Share",e:"P/B < 1 means market values company below its asset value."},
+{n:"IRR (Internal Rate of Return)",s:"Discount rate making NPV zero — your effective annual return.",f:"Find r where: Σ [CFₜ ÷ (1 + r)ᵗ] = 0\n(Solved iteratively)",e:"If IRR > WACC, the project creates value."},
+{n:"NPV (Net Present Value)",s:"Today's value of future cash flows minus initial investment. Positive = go.",f:"NPV = Σ [CFₜ ÷ (1 + r)ᵗ] − Initial Investment",e:"NPV of $50K means the project adds $50K beyond required return."},
+{n:"Payback Period",s:"How long to recover your initial investment from cash flows.",f:"Payback = Initial Investment ÷ Annual Cash Flow",e:"Invest $120K, earn $30K/year → Payback = 4 years."},
+{n:"Dilution",s:"New shares issued → existing shareholders own a smaller percentage.",f:"New Ownership = Old Shares ÷ (Old + New Shares)",e:"Own 50 of 100 shares (50%). 50 more issued → 50 of 150 (33%)."},
+{n:"Pre-Money / Post-Money",s:"Company value before and after receiving investment.",f:"Post-Money = Pre-Money + Investment\nInvestor % = Investment ÷ Post-Money",e:"Pre-money $8M, invest $2M → Post-money $10M, investor owns 20%."},
+{n:"Comparable Analysis (Comps)",s:"Valuing a company by comparing to similar public companies' multiples.",e:"If similar companies trade at 10× EBITDA and your EBITDA is $1M → ~$10M value."},
+{n:"Precedent Transactions",s:"Valuing by looking at what acquirers paid for similar companies.",e:"If 5 similar startups sold at 8× revenue, that's your benchmark multiple."},
+{n:"Terminal Value",s:"Value of a company beyond the forecast period in a DCF — often 60-80% of total.",f:"TV = FCFn × (1+g) ÷ (WACC − g)\ng = perpetual growth rate",e:"Assumes the business continues growing at a stable rate forever."},
+{n:"Cap Table",s:"Spreadsheet showing who owns what % of the company — equity ownership ledger.",e:"Founders 60%, Seed investors 15%, ESOP 15%, Series A 10%."},
+{n:"SAFE / Convertible Note",s:"Instruments that convert to equity later. SAFE = Simple Agreement for Future Equity.",e:"SAFE: invest $500K now, converts to shares at next priced round with a valuation cap."},
+{n:"Liquidation Preference",s:"Investors get paid back first (often 1×) before common shareholders in an exit.",e:"1× preference on $5M invested = investor gets $5M back before anyone else."},
+{n:"Anti-Dilution Protection",s:"Protects investors if future rounds happen at a lower valuation (down round).",e:"Full ratchet vs weighted average — ratchet is harshest on founders."},
+]},
+{id:"strategy",name:"Strategy & Competitive Advantage",dot:"#3366CC",
+desc:"Frameworks for big decisions, building moats, and outmaneuvering competition.",
+terms:[
+{n:"SWOT Analysis",s:"Map Strengths, Weaknesses, Opportunities, Threats to guide strategy.",e:"Internal: Strengths & Weaknesses. External: Opportunities & Threats."},
+{n:"Porter's Five Forces",s:"Industry attractiveness: supplier power, buyer power, new entrants, substitutes, rivalry.",e:"High barriers + weak buyers = attractive. Low barriers + strong buyers = tough."},
+{n:"Competitive Moat",s:"What makes you hard to beat — why customers stay and competitors can't copy.",e:"Types: cost, brand, network effects, switching costs, patents, scale, data."},
+{n:"Value Chain",s:"All activities from raw material to customer — where do you add value?",e:"Inbound → Operations → Outbound → Marketing → Service. Optimize each."},
+{n:"Core Competency",s:"Unique capabilities giving competitive advantage that are hard to replicate.",e:"Apple: design + ecosystem. Toyota: lean manufacturing. Google: search algorithms."},
+{n:"BCG Matrix",s:"Products by growth & share: Stars, Cash Cows, Question Marks, Dogs.",e:"Stars: high growth + high share. Cash Cows: low growth + high share (milk them)."},
+{n:"Ansoff Matrix",s:"Four growth paths: penetration, product dev, market dev, diversification.",e:"Existing product + new market = market development. New + New = diversification (riskiest)."},
+{n:"Blue Ocean Strategy",s:"Create uncontested market space rather than fighting in bloody, crowded markets.",e:"Cirque du Soleil created a blue ocean between circus and theater."},
+{n:"First Mover Advantage",s:"Benefits of being first — brand recognition, customer lock-in, resource capture.",e:"Not always decisive — fast followers like Google can win too."},
+{n:"Barriers to Entry",s:"Obstacles making it hard for new competitors to enter your market.",e:"Capital requirements, regulations, patents, brand loyalty, network effects, scale."},
+{n:"Disruption (Christensen)",s:"Simpler/cheaper product starts at bottom, eventually displaces incumbents.",e:"Netflix disrupted Blockbuster. Started niche, ate the whole market."},
+{n:"TAM / SAM / SOM",s:"Total → Serviceable → Obtainable market. Dream to reality sizing.",f:"TAM = total if 100% share\nSAM = reachable segment\nSOM = realistic near-term share",e:"TAM $1B, SAM $200M, SOM $20M (realistic Year 1)."},
+{n:"Pivot",s:"Fundamental change in business model, product, or target market based on learning.",e:"Slack pivoted from gaming to messaging. Instagram from Burbn to photo sharing."},
+{n:"Vertical / Horizontal Integration",s:"Vertical: own more of supply chain. Horizontal: acquire competitors.",e:"Tesla making batteries = vertical. Facebook buying Instagram = horizontal."},
+{n:"Flywheel Effect",s:"Self-reinforcing cycle where each success makes the next one easier.",e:"Amazon: lower prices → more customers → more sellers → lower prices → repeat."},
+{n:"Platform Business Model",s:"Create value by facilitating exchanges between two or more groups.",e:"Uber connects riders and drivers. Airbnb connects hosts and guests."},
+{n:"Winner Takes All / Most",s:"Markets where the top player captures disproportionate value.",e:"Social networks, search engines, ride-sharing tend toward winner-takes-most."},
+{n:"Strategic Inflection Point",s:"A 10× change in one force that fundamentally alters the business landscape.",e:"Andy Grove coined it. Mobile internet was a strategic inflection point for everyone."},
+{n:"Value Proposition",s:"The clear reason a customer should choose you over alternatives.",e:"Stripe: 'Payments infrastructure for the internet.' Simple, clear, compelling."},
+{n:"Second Mover Advantage",s:"Learning from first mover's mistakes while avoiding their costs.",e:"Google wasn't the first search engine. Facebook wasn't the first social network."},
+{n:"Jobs to Be Done (JTBD)",s:"Customers 'hire' products to do a job. Focus on the job, not demographics.",e:"People don't buy a drill — they buy a hole in the wall."},
+{n:"Red Ocean vs Blue Ocean",s:"Red: compete in existing space (bloody). Blue: create new space (uncontested).",e:"Most startups should aim for blue oceans or at least purple (redefine boundaries)."},
+]},
+{id:"marketing",name:"Marketing & Growth",dot:"#9B3A5A",
+desc:"Acquiring, retaining, and growing customers — the engine that drives revenue.",
+terms:[
+{n:"CAC (Customer Acquisition Cost)",s:"Total cost to acquire one new customer — the price tag of growth.",f:"CAC = Total Sales & Marketing Spend ÷ New Customers",e:"Spent $50K, got 100 customers → CAC = $500."},
+{n:"LTV / CLV (Lifetime Value)",s:"Total revenue expected from one customer over their entire relationship.",f:"LTV = ARPU × Gross Margin × Avg Lifespan",e:"$100/mo × 70% margin × 24 months = $1,680 LTV."},
+{n:"LTV:CAC Ratio",s:"The golden ratio — customer worth vs acquisition cost. 3:1 is the benchmark.",f:"LTV:CAC = Lifetime Value ÷ CAC",e:"LTV $1,500, CAC $500 → 3:1 (healthy)."},
+{n:"Churn Rate",s:"% of customers who leave in a given period — the leak in your bucket.",f:"Churn = (Customers Lost ÷ Customers at Start) × 100",e:"1,000 customers, 50 left → 5% monthly churn."},
+{n:"Retention Rate",s:"% of customers who stay — the flip side of churn.",f:"Retention = 100% − Churn Rate",e:"95% retention. Small improvements compound massively over time."},
+{n:"Net Revenue Retention (NRR)",s:"Revenue retained from existing customers including expansion, contraction, and churn.",f:"NRR = (Start MRR + Expansion − Contraction − Churn) ÷ Start MRR × 100",e:"NRR > 100% means you grow even without new customers. Top SaaS: 120-140%."},
+{n:"Conversion Rate",s:"% of people who take a desired action out of total who could have.",f:"Conversion Rate = (Conversions ÷ Visitors) × 100",e:"1,000 visitors, 30 sign up → 3% conversion rate."},
+{n:"Funnel",s:"Journey from awareness to purchase — each step loses some people.",e:"Awareness → Interest → Consideration → Intent → Purchase. Optimize each step."},
+{n:"ARPU (Avg Revenue Per User)",s:"Revenue each user generates on average.",f:"ARPU = Total Revenue ÷ Active Users",e:"$500K revenue, 5,000 users → ARPU = $100."},
+{n:"MRR / ARR",s:"Monthly/Annual Recurring Revenue — predictable subscription income.",f:"MRR = Paying Customers × Avg Revenue\nARR = MRR × 12",e:"500 customers × $200/month = $100K MRR = $1.2M ARR."},
+{n:"NPS (Net Promoter Score)",s:"Would customers recommend you? Scale -100 to +100.",f:"NPS = % Promoters (9-10) − % Detractors (0-6)",e:"70% promoters, 10% detractors → NPS = 60 (excellent)."},
+{n:"Product-Market Fit",s:"When your product satisfies strong market demand — people need what you sell.",e:"Signal: organic growth, low churn, users upset when you take it away."},
+{n:"Market Segmentation",s:"Dividing a broad market into distinct sub-groups with different needs.",e:"By demographics, geography, behavior, psychographics, or use case."},
+{n:"Positioning",s:"How your product occupies a distinct place in the customer's mind.",e:"Volvo = safety. Apple = design. What's your one word?"},
+{n:"Viral Coefficient (K-Factor)",s:"How many new users each user brings. Above 1 = exponential growth.",f:"K = Invites per User × Conversion Rate of Invites",e:"5 invites × 20% convert → K = 1.0 (self-sustaining virality)."},
+{n:"CAC Payback Period",s:"Months of revenue to recover customer acquisition cost.",f:"CAC Payback = CAC ÷ (ARPU × Gross Margin)",e:"$500 CAC, $100 ARPU, 70% margin → 7.1 month payback."},
+{n:"4 Ps of Marketing (Marketing Mix)",s:"Product, Price, Place (distribution), Promotion — all must align.",e:"Great product + wrong price + wrong channel = failure."},
+{n:"Cohort Analysis",s:"Track groups of users acquired at the same time to see behavior over time.",e:"Jan cohort: 60% still active at Month 6. Feb cohort: only 40%. Why?"},
+{n:"Growth Loops",s:"Self-reinforcing systems where output becomes input for more growth.",e:"User creates content → SEO picks it up → new user finds it → they create content."},
+{n:"Activation Rate",s:"% of new users who reach the 'aha moment' — when they first get value.",f:"Activation Rate = Users completing key action ÷ Total signups × 100",e:"500 signups, 150 complete onboarding → 30% activation."},
+{n:"North Star Metric",s:"The single metric that best captures core value delivered to customers.",e:"Airbnb: nights booked. Slack: messages sent. Facebook: daily active users."},
+{n:"Pirate Metrics (AARRR)",s:"Acquisition, Activation, Retention, Revenue, Referral — the startup metrics framework.",e:"Optimize in order: get them in, activate, keep them, monetize, get referrals."},
+{n:"Go-to-Market (GTM) Strategy",s:"The plan for reaching customers and delivering your value proposition.",e:"PLG (product-led), sales-led, community-led, partnership-led."},
+{n:"Total Contract Value (TCV)",s:"Full value of a customer contract including all years and one-time fees.",f:"TCV = (Monthly Rate × Contract Length) + One-time Fees",e:"$5K/month × 24 months + $10K setup = $130K TCV."},
+{n:"Annual Contract Value (ACV)",s:"Annualized revenue from a single contract.",f:"ACV = TCV ÷ Contract Years",e:"$130K over 2 years → ACV = $65K."},
+]},
+{id:"operations",name:"Operations & Management",dot:"#2D8A56",
+desc:"Running the machine — efficiency, quality, processes, and delivery of value.",
+terms:[
+{n:"KPI (Key Performance Indicator)",s:"The specific metrics that matter most for tracking progress toward goals.",e:"SaaS: MRR, churn, NPS. Ecommerce: conversion, AOV, return rate."},
+{n:"OKR (Objectives & Key Results)",s:"Objective = what you want. Key Results = how you'll measure it.",e:"Objective: 'Best app in category.' KR1: NPS > 70. KR2: 4.8+ rating."},
+{n:"Lean / Lean Startup",s:"Build → Measure → Learn. Ship MVP, get data, iterate. Minimize waste.",e:"Don't spend 2 years building. Ship in 2 months, learn, adapt."},
+{n:"MVP (Minimum Viable Product)",s:"Simplest version that lets you learn from real customers.",e:"Dropbox MVP was a video demo. Zappos tested by buying shoes from stores."},
+{n:"Agile",s:"Iterative development — short sprints, continuous feedback, adaptability.",e:"2-week sprints. Demo → feedback → adjust. Beats waterfall for most startups."},
+{n:"Six Sigma",s:"Data-driven defect elimination — target: 3.4 defects per million.",e:"DMAIC: Define → Measure → Analyze → Improve → Control."},
+{n:"Supply Chain Management",s:"Managing flow from sourcing to final delivery. One weak link breaks everything.",e:"Optimize for cost, speed, and reliability simultaneously."},
+{n:"Inventory Turnover",s:"How quickly you sell and replace inventory — higher is usually better.",f:"Inventory Turnover = COGS ÷ Average Inventory",e:"COGS $400K, Avg Inventory $100K → Turnover = 4× per year."},
+{n:"Economies of Scale",s:"Cost per unit drops as volume increases.",e:"1,000 units at $50 each. 100,000 units at $20 each."},
+{n:"Bottleneck",s:"The constraint limiting throughput of the entire system.",e:"Factory: 1,000/day. Packaging: 600/day → packaging is the bottleneck."},
+{n:"Throughput",s:"Rate at which your system produces finished output.",f:"Throughput = Total Output ÷ Time Period",e:"3,000 orders in 30 days → 100 orders/day."},
+{n:"SLA (Service Level Agreement)",s:"Commitment to deliver a specific service level — with penalties if breached.",e:"99.9% uptime SLA = max ~8.7 hours downtime per year."},
+{n:"Outsourcing vs Insourcing",s:"Outsource non-core activities. Keep core competencies in-house.",e:"Outsource payroll, insource product development."},
+{n:"Kanban",s:"Visual workflow management — cards on a board showing work stages.",e:"Columns: To Do → In Progress → Review → Done. Limit work-in-progress."},
+{n:"Kaizen",s:"Continuous small improvements. Philosophy that nothing is ever 'perfect.'",e:"Toyota's culture: every employee suggests improvements daily."},
+{n:"Theory of Constraints (TOC)",s:"Identify and fix the weakest link — the whole system is only as strong as it.",e:"Steps: Identify → Exploit → Subordinate → Elevate → Repeat."},
+{n:"Process Mapping",s:"Visualizing every step in a workflow to find inefficiencies.",e:"Flowchart all steps. Look for redundancies, delays, unnecessary approvals."},
+{n:"Cycle Time",s:"Time from start to finish of one unit of work.",f:"Cycle Time = End Time − Start Time (per unit)",e:"Order placed to shipped = 3 days cycle time. Shorter is better."},
+{n:"Change Management",s:"Structured approach to transitioning teams through organizational change.",e:"Kotter's 8 steps: urgency → coalition → vision → communicate → empower → wins → consolidate → anchor."},
+{n:"Technical Debt",s:"Shortcuts in code/systems that save time now but cost more later.",e:"Like financial debt: small amounts fine, but it compounds and can crush you."},
+{n:"Scope Creep",s:"Project requirements keep expanding beyond original agreement.",e:"Started as 'simple landing page,' now needs user auth and payments."},
+]},
+{id:"hr",name:"People & Organization",dot:"#6B4C9A",
+desc:"Talent, culture, structure — the human engine behind every company.",
+terms:[
+{n:"ESOP (Employee Stock Option Plan)",s:"Right to buy shares at a fixed price — aligns employee and company incentives.",e:"10,000 options at $1. If IPO at $10, employee gains $90K."},
+{n:"Vesting",s:"Schedule over which you earn ownership of granted stock/options.",e:"4-year vesting, 1-year cliff: 0% for 12 months, then 25%, then monthly."},
+{n:"Org Structure",s:"How roles, authority, and communication are arranged.",e:"Flat (startup), hierarchical (corp), matrix (cross-functional), holacracy."},
+{n:"Span of Control",s:"Number of direct reports per manager. Wider = flatter org.",e:"15 reports = wide span. 4 reports = narrow span."},
+{n:"Attrition Rate",s:"% of employees leaving the company in a given period.",f:"Attrition = (Employees Left ÷ Avg Total) × 100",e:"5 left from 50 → 10% attrition. Tech average: 13-15%."},
+{n:"Culture Fit / Culture Add",s:"Fit: matches existing culture. Add: brings something new and valuable.",e:"Only hiring for 'fit' risks homogeneity. 'Add' builds stronger teams."},
+{n:"Peter Principle",s:"People promoted to their level of incompetence — good at job ≠ good at next level.",e:"Great engineer promoted to manager fails because management is different."},
+{n:"Employer Brand",s:"Your reputation as a workplace — attracts or repels talent.",e:"Strong employer brand reduces hiring costs and time-to-fill."},
+{n:"Revenue per Employee",s:"Productivity metric — how much revenue each person generates.",f:"Revenue per Employee = Total Revenue ÷ Headcount",e:"$10M revenue, 50 employees → $200K per employee."},
+{n:"Psychological Safety",s:"Team members feel safe to take risks and speak up without punishment.",e:"Google's Project Aristotle: #1 factor in team effectiveness."},
+{n:"10× Engineer / Talent Density",s:"Top performers produce 10× more output than average.",e:"Netflix: pay top-of-market for fewer, better people."},
+{n:"Founder Mode vs Manager Mode",s:"Founders with deep context and direct involvement vs delegated hierarchy.",e:"Paul Graham's essay: sometimes founders need to stay hands-on."},
+{n:"Key Person Risk",s:"Critical knowledge concentrated in one person.",e:"If your only DevOps person leaves, can the company function?"},
+{n:"Non-Compete / Non-Solicitation",s:"Restrictions on working for competitors or poaching employees/clients.",e:"Non-competes banned in CA (fueling Silicon Valley)."},
+{n:"OKR Cascade",s:"Company OKRs flow to team and individual — alignment at every level.",e:"Company: '$10M ARR.' Team: 'Launch enterprise.' Individual: 'Build SSO.'"},
+{n:"Servant Leadership",s:"Leaders exist to serve their team — remove blockers, provide resources.",e:"Manager asks: 'What do you need from me to do your best work?'"},
+]},
+{id:"economics",name:"Economics & Market Dynamics",dot:"#1A8A7A",
+desc:"The bigger forces — supply, demand, pricing, incentives, and how markets work.",
+terms:[
+{n:"Supply & Demand",s:"Price set by interaction of availability and desire. The foundational law.",e:"High demand + low supply → prices rise. And vice versa."},
+{n:"Elasticity",s:"How sensitive demand is to price changes. Elastic = very sensitive.",f:"Price Elasticity = % Δ Quantity ÷ % Δ Price",e:"Luxury = elastic. Medicine = inelastic."},
+{n:"Marginal Cost",s:"Cost of producing one additional unit.",f:"MC = Δ Total Cost ÷ Δ Quantity",e:"Total cost rises $500 for 1 more unit → MC = $500."},
+{n:"Marginal Revenue",s:"Additional revenue from selling one more unit.",f:"MR = Δ Revenue ÷ Δ Quantity",e:"Profit maximized where MR = MC."},
+{n:"Opportunity Cost",s:"Value of the next best alternative you gave up.",e:"Building Feature A means not building B. B's value = opportunity cost."},
+{n:"Sunk Cost",s:"Money already spent that can't be recovered — ignore it in future decisions.",e:"$100K spent on failing project. That's gone. Decide on future value only."},
+{n:"Network Effects",s:"Product becomes more valuable as more people use it.",e:"WhatsApp is useful because everyone is on it."},
+{n:"Moral Hazard",s:"Taking more risk because you're protected from consequences.",e:"Bailout guarantees can make banks take reckless risks."},
+{n:"Adverse Selection",s:"One party has more information, leading to bad outcomes.",e:"Used cars: sellers know defects. Buyers assume worst → good sellers leave."},
+{n:"Game Theory",s:"Strategic decision-making where outcomes depend on competitors' actions.",e:"Prisoner's Dilemma: both benefit cooperating, but each has incentive to cheat."},
+{n:"Diminishing Returns",s:"After a point, each additional input produces less output.",e:"First 5 salespeople: $500K each. Next 5: only $300K each."},
+{n:"Inflation",s:"General price increase over time — your money buys less.",f:"Inflation Rate = ((CPI now − CPI before) ÷ CPI before) × 100",e:"6% inflation: $100 item last year costs $106 now."},
+{n:"Compound Interest",s:"Interest on interest — the most powerful force in wealth building.",f:"A = P × (1 + r)ⁿ",e:"$10K at 10% for 20 years → $67.3K."},
+{n:"Unit Economics",s:"Revenue and costs per unit — is each sale profitable?",f:"Unit Profit = Revenue per Unit − Cost per Unit",e:"Costs $80 to serve, customer pays $100 → $20 margin."},
+{n:"Pareto Principle (80/20)",s:"80% of effects come from 20% of causes.",e:"80% of revenue from 20% of customers. Focus on that 20%."},
+{n:"Price Discrimination",s:"Charging different prices to different segments for the same product.",e:"Student discounts, enterprise pricing, geo-pricing."},
+{n:"Asymmetric Information",s:"One party knows more than the other in a transaction.",e:"Founders know more about their startup than investors."},
+{n:"Switching Costs",s:"Cost of changing from one product to another (time, money, effort).",e:"Enterprise software switching costs are huge — migration, retraining, risk."},
+{n:"Gresham's Law",s:"Bad money drives out good — overvalued currency circulates, undervalued is hoarded.",e:"Low-quality goods can drive high-quality out if buyers can't tell the difference."},
+{n:"Tragedy of the Commons",s:"Shared resources get overused when individuals act in self-interest.",e:"Open-source burnout: everyone uses it, few contribute back."},
+{n:"Principal-Agent Problem",s:"Agent acts in their own interest instead of the principal's.",e:"CEO optimizing for personal bonus instead of long-term health."},
+{n:"Velocity of Money",s:"How quickly money circulates — faster = more economic activity.",f:"V = GDP ÷ Money Supply",e:"Higher velocity = each dollar used in more transactions."},
+]},
+{id:"startup",name:"Startup & VC Specific",dot:"#FF6600",
+desc:"The language of Silicon Valley, Y Combinator, and venture-backed startups.",
+terms:[
+{n:"Product-Led Growth (PLG)",s:"The product itself drives acquisition, expansion, and retention.",e:"Slack, Figma, Notion — users try free, love it, upgrade, invite others."},
+{n:"Series A / B / C",s:"Funding rounds as a company scales. Each = later stage, bigger checks.",e:"Seed → A ($2-15M) → B ($15-50M) → C ($50M+) → IPO or acquisition."},
+{n:"Bootstrapping",s:"Growing with no external funding — revenue and personal savings only.",e:"Mailchimp bootstrapped to $12B exit. Slower but 100% control."},
+{n:"Angel Investor",s:"Individual investing their own money in early-stage startups.",e:"Typically $10K-$500K. Often former founders with capital + advice."},
+{n:"Term Sheet",s:"Non-binding agreement outlining key terms of an investment deal.",e:"Covers: valuation, amount, board seats, liquidation preferences."},
+{n:"Due Diligence",s:"Investigation before investing or acquiring — verify everything.",e:"Financial, legal, technical, market, team — check it all before wiring."},
+{n:"Down Round",s:"Funding at lower valuation than previous round — painful for existing holders.",e:"Series A at $50M, Series B at $30M = down round."},
+{n:"Bridge Round",s:"Small funding to extend runway until the next major round.",e:"Need 6 more months before B → $1M bridge from existing investors."},
+{n:"Ramen Profitable",s:"Enough revenue to cover founders' basic living expenses.",e:"YC term: not dependent on investors to survive. Huge psychological edge."},
+{n:"Default Alive vs Default Dead",s:"At current trajectory, will you reach profitability or run out of cash?",f:"Plot revenue growth vs expenses.\nDo they intersect before cash = 0?",e:"Paul Graham: if default dead, fix it now."},
+{n:"Blitzscaling",s:"Prioritizing speed over efficiency in uncertainty.",e:"Uber, Airbnb — grow so fast competitors can't catch up."},
+{n:"T2D3",s:"Growth benchmark: Triple twice, Double three times = ~72× in 5 years.",f:"Year 1: 3× → Year 2: 3× → Year 3: 2× → Year 4: 2× → Year 5: 2×",e:"$1M → $3M → $9M → $18M → $36M → $72M ARR."},
+{n:"Rule of 40",s:"Growth rate + profit margin should exceed 40% for healthy SaaS.",f:"Rule of 40 = Revenue Growth % + EBITDA Margin %",e:"30% growth + 15% margin → 45 (passing)."},
+{n:"MAU / DAU",s:"Monthly/Daily Active Users — engagement metrics.",f:"DAU/MAU Ratio = Daily Active ÷ Monthly Active",e:"DAU/MAU 50%+ is world-class (Facebook level)."},
+{n:"GMV (Gross Merchandise Value)",s:"Total value of goods sold through a marketplace — not marketplace revenue.",f:"GMV = Transactions × Avg Order Value\nRevenue = GMV × Take Rate",e:"$10M GMV, 15% take → $1.5M actual revenue."},
+{n:"Power Law (VC Returns)",s:"One company returns more than all others in a fund combined.",e:"100 investments, 1 returns 100× = entire fund. Why VCs want massive outcomes."},
+{n:"Acqui-hire",s:"Buying a company primarily for its team, not its product.",e:"Big tech pays $1-5M per engineer in acqui-hires."},
+{n:"Vanity Metrics",s:"Numbers that look impressive but don't drive decisions.",e:"Total signups (not active), page views (not conversions), downloads (not retention)."},
+{n:"Cohort Revenue",s:"Revenue tracked by when customers were acquired — true retention economics.",e:"Q1 cohort still generating $50K/month a year later = strong retention."},
+]},
+{id:"consulting",name:"Consulting & Frameworks",dot:"#4A5568",
+desc:"The toolkits McKinsey, BCG, and Bain use to solve business problems.",
+terms:[
+{n:"MECE",s:"Mutually Exclusive, Collectively Exhaustive — categories don't overlap but cover everything.",e:"Revenue by region: Americas, EMEA, APAC — no overlap, covers the world."},
+{n:"Issue Tree",s:"Breaking a problem into sub-problems in a MECE structure.",e:"'Why is profit declining?' → Revenue down? → Price? Volume? → Costs up?"},
+{n:"Hypothesis-Driven Approach",s:"Start with a hypothesis, then gather data to prove or disprove.",e:"'I believe X because Y. Let me verify.' Instead of boiling the ocean."},
+{n:"80/20 Analysis",s:"Apply Pareto to find the 20% of factors causing 80% of results.",e:"20% of products generate 80% of profit. Focus energy there."},
+{n:"McKinsey 7-S Framework",s:"7 elements for org effectiveness: Strategy, Structure, Systems, Shared Values, Skills, Style, Staff.",e:"Hard: Strategy, Structure, Systems. Soft: Values, Skills, Style, Staff."},
+{n:"PESTEL Analysis",s:"External factors: Political, Economic, Social, Technological, Environmental, Legal.",e:"Before entering a new country, analyze all six macro forces."},
+{n:"Value-Based Pricing",s:"Price based on perceived value to customer, not cost-plus.",e:"Saves $1M in downtime? Price at $100K, not cost + 20%."},
+{n:"3 Cs Framework",s:"Company, Customers, Competitors — the triangle for strategic analysis.",e:"Before any strategy decision, analyze all three perspectives."},
+{n:"Waterfall Chart",s:"Visualization showing how values build or break down between states.",e:"Starting revenue → + new → − churn → + expansion → ending revenue."},
+{n:"Case Interview Frameworks",s:"Structured approaches to solving ambiguous business problems.",e:"Profitability, Market Entry, M&A, Pricing, Growth — each has a standard approach."},
+{n:"Benchmarking",s:"Comparing your metrics against industry standards or best-in-class.",e:"Your NPS 30. Average 45. Best-in-class 70. Where do you need to be?"},
+{n:"Scenario Planning",s:"Prepare for multiple futures rather than betting on one prediction.",e:"Best case, base case, worst case — with triggers and responses for each."},
+{n:"Total Cost of Ownership (TCO)",s:"Full cost over lifetime, not just purchase price.",f:"TCO = Purchase + Implementation + Operations + Maintenance + Disposal",e:"$50K software + $20K setup + $10K/yr × 5 years = $120K TCO."},
+{n:"Stakeholder Mapping",s:"Identify everyone affected by a decision and their influence/interest level.",e:"High influence + high interest = manage closely. Low both = monitor only."},
+{n:"Root Cause Analysis (5 Whys)",s:"Ask 'why' five times to drill past symptoms to the real problem.",e:"Customers leaving → Bad support → Long wait → Understaffed → Budget cut."},
+{n:"Decision Matrix",s:"Score options against weighted criteria for objective decisions.",e:"Rate 1-5 on cost, speed, risk, impact. Multiply by weight. Highest wins."},
+]},
+];
+
+let filter="all",search="";
+
+function renderFilters(){
+  const cats=[{id:"all",name:"All",dot:"var(--navy)"},...DATA.map(c=>({id:c.id,name:c.name.split("&")[0].split("/")[0].trim(),dot:c.dot}))];
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="filter-btn ${filter===c.id?'active':''}" onclick="setFilter('${c.id}')">${c.name}</button>`).join('');
+}
+
+function setFilter(id){filter=id;renderFilters();renderMain();}
+
+function toggleCard(el){el.classList.toggle('expanded');}
+
+function renderMain(){
+  const q=search.toLowerCase();
+  let html='',shown=0;
+  DATA.forEach(cat=>{
+    if(filter!=="all"&&filter!==cat.id)return;
+    const terms=cat.terms.filter(t=>!q||t.n.toLowerCase().includes(q)||t.s.toLowerCase().includes(q)||(t.f&&t.f.toLowerCase().includes(q)));
+    if(!terms.length)return;
+    shown+=terms.length;
+    html+=`<section class="cat-section animate-in">
+      <div class="cat-head"><div class="cat-dot" style="background:${cat.dot}"></div><div class="cat-title">${cat.name}</div><div class="cat-count">${terms.length} terms</div></div>
+      <p class="cat-desc">${cat.desc}</p>
+      <div class="terms-grid">${terms.map(t=>`<div class="term-card animate-in" onclick="toggleCard(this)">
+        <div class="term-head"><div class="term-name">${t.n}</div><div class="term-arrow">▾</div></div>
+        <div class="term-short">${t.s}</div>
+        <div class="term-detail"><div class="term-detail-inner">
+          ${t.f?`<div class="term-formula-box"><div class="term-formula-label">Formula</div><div class="term-formula-code">${t.f.replace(/\n/g,'<br>')}</div></div>`:''}
+          ${t.e?`<div class="term-example"><b>Example:</b> ${t.e}</div>`:''}
+        </div></div>
+      </div>`).join('')}</div></section>`;
+  });
+  if(!html)html=`<div style="text-align:center;padding:5rem 2rem"><div style="font-size:2.5rem;margin-bottom:1rem;opacity:0.3">⌕</div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text-dim)">No terms found</div><div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.4rem">Try a different search or category.</div></div>`;
+  document.getElementById('main').innerHTML=html;
+  document.getElementById('navCount').textContent=shown+' terms';
+  requestAnimationFrame(()=>{document.querySelectorAll('.animate-in').forEach(el=>observer.observe(el));});
+}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
+
+function animateNum(el,target){let c=0;const step=Math.ceil(target/35);const iv=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(iv);}el.textContent=c;},25);}
+
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);});
+document.getElementById('searchInput').addEventListener('input',e=>{search=e.target.value;renderMain();});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderFilters();renderMain();
+  const total=DATA.reduce((a,c)=>a+c.terms.length,0);
+  const formulas=DATA.reduce((a,c)=>a+c.terms.filter(t=>t.f).length,0);
+  setTimeout(()=>{animateNum(document.getElementById('hTerms'),total);animateNum(document.getElementById('hCats'),DATA.length);animateNum(document.getElementById('hFormulas'),formulas);},500);
+});
+</script>
+</body>
+</html>
